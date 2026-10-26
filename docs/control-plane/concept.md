@@ -4,8 +4,10 @@
 
 > 本書は J-SIX の補足資料であり、**構想段階の仮説**を記述する。J-SIX Hub は実装されておらず、
 > 本書に書く効果はいずれも検証されていない。数値による効果の主張はしない。
-> 決定事項（D1〜D9）とその ADR は [README](README.md) を参照。
+> 決定事項（D1〜D10）とその ADR は [README](README.md) を参照。
 > 本書と [J-SIX 本体](../J-SIX.md) が矛盾する場合は J-SIX 本体を正とする。
+>
+> **中央実行型の構想**（[ADR-0005](adr/0005-central-execution-with-local-fallback.md)）。統制の方式を提出・照合型に改めることを [ADR-0010](adr/0010-submission-and-verification.md) で提案中であり、その本文は [governance-concept.md](governance-concept.md) にある。本書の §1〜§5 は、ADR-0010 が承認されるまで置換されない。§6（関連研究）と §7（仮説と評価計画）は、提出・照合型でも参照する。ただし §7 の仮説は再編の対象である（[governance-concept.md §8](governance-concept.md#8-中央実行型の構想との対応維持変更降格)）。
 
 ---
 

@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Hub 構想に、統制の方式を中央実行型から**提出・照合型**に改める提案を追加した（`docs/control-plane/governance-concept.md`、ADR-0010。いずれも提案中で、実装・実証前）。
+  - 提出・照合型では、Hub は AI を実行せずマージもしない。提出された成果物・検査結果・承認・来歴を3つの統制点（取込、工程遷移、節目報告）で照合・記録する。
+  - プロセス側に必要な要素（Hub-readiness HR-1〜12）、Hub の機能（F1〜F20）と段階導入、共通状態モデル、説明責任パックを定義した。
+  - 中央実行は任意の強化機能 F18 とし、単一 PC の PoC（ADR-0009）はその検証として位置づけた。
+  - ADR-0003 に、Hub が所有する語彙3種を定める第4項（提案中）を加えた。
+  - ADR-0005 は、ADR-0010 の承認時に置換される旨をステータスに記した。ADR-0006〜0009、`concept.md`、`execution-contract.md`、`decision-scenarios.md`、`process/README.md` に関係を注記し、README の決定事項に D10（提案中）を加えた。
+  - `README.md`「今後の展開」、`docs/J-SIX.md` 付録B、`docs/ROADMAP.md`（H6 の状態、H7 の追加）の Hub の説明と実装状況を揃えた。
+  - J-SIX の Phase・ゲート定義と `process/jsix-process.yaml` は変更しない。判断はすべて著者案で、定量データはない。
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 2.1 に、ディレクトリと一致するモジュールの中だけで済む作業ではサブディレクトリから起動してよいことを追加し、`claudeMdExcludes` の指定を「パスや glob」に直した。A98 の引用、2.10 の導入文（記事で使う出典の範囲）、B31 を更新。5.4 の MD にする理由を「grep の探索に掛からない」に絞り、冒頭の改訂日を足した
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 移行ガイドに Anthropic 公式の大規模コードベースの推奨との対応を追加（2.1 移行段階と CC の設定、M0 の地図と担当者、M2 の出口の項目、対応表から CC の設定を生成する構想、Java の code intelligence、限界）。出典 A82-A98・[77]-[80] を追加
 - docs/guide-monolith-migration.md: 既存大規模モノリス移行ガイド（構想）。到達点をモジュラーモノリス、経路を移行段階 M0〜M3 とし、各段階の入口と出口の条件、M1 の作業（対応表、既存の違反を固定する境界の検査、回帰テスト、Excel 設計書の2層の取り込みと書き戻し、突き合わせ、自律度の上限）、M2 以降の設計書の正本をモジュール単位で切り替える条件の案と Stage 3 との関係を示した。構想であり、J-SIX の Phase・ゲート・自律度の定義と Plugin は変更していない。先に公開した番外編の記事 `j-six-monolith-migration` の本体にあたる

@@ -95,3 +95,4 @@ yaml は J-SIX.md の側に合わせた。
 
 Phase とタスクの状態機械、逸脱の種類（エスカレーション以外）、Interface Contract（成果物・契約所有者・G1 のチェック）。
 J-SIX 単体の動作には影響しない。J-SIX.md に取り込むかは未決である。
+これらは中央実行型の構想（[ADR-0005](../docs/control-plane/adr/0005-central-execution-with-local-fallback.md)）に由来する。提出・照合型を提案する [ADR-0010](../docs/control-plane/adr/0010-submission-and-verification.md)（提案中）では、状態機械は Hub が所有する共通状態モデルとの対応表で扱い、yaml は変更しない（[構想 §10](../docs/control-plane/governance-concept.md#10-j-six-側への示唆未反映の提案)）。

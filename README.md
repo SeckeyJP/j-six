@@ -167,7 +167,7 @@ L0         L1-L2             L2-L3                L3-L4
 | 8 | 証跡パッケージ（顧客納品対応） | evidence-pack Skill | ✅ 完成 |
 | 9 | [ケーススタディ #2](docs/case-study-02.md)（mutation score の実測） | 記事 + GitHub | ✅ 完成 |
 | 10 | 工程成果物テンプレート（IPA 27点）・組立定義・第2サンプル [monthly-billing](examples/monthly-billing/) | テンプレート + 実例 | ✅ 完成 |
-| 11 | [J-SIX Hub](docs/control-plane/)（大規模・複数チーム向けにプロセス適合性を中央で統制する構想） | 構想文書 + [リプレイ型サンプル](https://seckeyjp.github.io/j-six-hub/) + [ケーススタディ #3](docs/case-study-03.md) + [単一 PC の中央実行 PoC 設計](docs/control-plane/adr/0009-local-cli-execution-poc.md) | 構想中（リプレイのみ公開済み。CLI 実行基盤と PoC は未実装） |
+| 11 | [J-SIX Hub](docs/control-plane/)（大規模・複数チーム向けに、提出された成果物と証跡を照合してプロセス適合性を統制する構想。提出・照合型への転換を [ADR-0010](docs/control-plane/adr/0010-submission-and-verification.md) で提案中） | [構想文書](docs/control-plane/governance-concept.md) + [リプレイ型サンプル](https://seckeyjp.github.io/j-six-hub/) + [ケーススタディ #3](docs/case-study-03.md) + [単一 PC の中央実行 PoC 設計](docs/control-plane/adr/0009-local-cli-execution-poc.md) | 構想中。公開リプレイは公開済み。単一 PC の中央実行 PoC（F18 の検証）は固定合成タスクの dry run・工程判定・Git 台帳・成果物照合・localhost API／画面・CLI adapter を実装済みで、実 CLI での全工程成功は未検証。提出・照合型の Hub は未実装 |
 | 12 | [既存大規模モノリス移行ガイド](docs/guide-monolith-migration.md)（移行段階 M0〜M3、Excel 設計書の2層の取り込み、設計書の正本の扱い） | 構想文書 + 記事 | 構想（Plugin への取り込みは [ROADMAP](docs/ROADMAP.md) の N） |
 
 次フェーズ（実証・テンプレート実例・Plugin 実用拡張）の計画は [ROADMAP.md](docs/ROADMAP.md) を参照してください。
