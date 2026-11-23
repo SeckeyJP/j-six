@@ -2,7 +2,7 @@
 
 ## — 全ドキュメントの主張に対する根拠の整理 —
 
-**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした）
+**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした） / 2026-11-24（既存モノリス移行ガイド `docs/guide-monolith-migration.md` の出典を A67-A81、参考文献 [62]-[76]、著者の設計を B31 として追加）
 
 2026-09-23 追記：レビュー R02・R04〜R09 の設計具体化を B25 に登録。新しい外部文献の確認・追加は行っていない。
 
@@ -164,6 +164,29 @@
 > A61 により**否定された**。concept §6.6 では、独自性を単独の機構ではなく4点の組み合わせと適用先（契約型開発）に改め、
 > かつ「本調査の範囲では確認できなかった」という限定付きの表現にしている（B23）。
 
+### 2.10 既存モノリスの移行ガイド（構想文書で追加）
+
+使用箇所はいずれも `docs/guide-monolith-migration.md`（以下 guide-monolith）。確認日は 2026-11-24。
+同じ出典は、先に公開した番外編の記事 `j-six-monolith-migration` でも使っている。ツールはいずれも機能を公式の文書で確認しただけで、実行していない。
+
+| # | 主張 | 引用した記述 | 出典 | 確認方法 | 使用箇所 |
+|---|---|---|---|---|---|
+| A67 | 成功したマイクロサービスの事例のほぼすべてが大きくなりすぎたモノリスの分割から始まった | "Almost all the successful microservice stories have started with a monolith that got too big and was broken up" | [62] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
+| A68 | Shopify は大きな Rails のコードベースを、1つのコードベースのままモジュラーモノリスへ進化させる方針を選んだ | "microservices would bring their own set of challenges." / "We chose to evolve Shopify into a modular monolith" | [63] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
+| A69 | CC はサブディレクトリの CLAUDE.md を、そのディレクトリのファイルを扱うときに読み込む。`.claude/rules/` の規則はパスで絞れる | "Instead of loading them at launch, Claude Code loads each on…" / "Rules can be scoped to specific files using YAML frontmatter" | [64] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
+| A70 | Maven のマルチモジュール | "The mechanism in Maven that handles multi-module projects is referred to as the reactor." | [65] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §3.2 |
+| A71 | Gradle のマルチプロジェクト | "Gradle supports this through multi-project builds" | [66] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §3.2 |
+| A72 | jdeps はクラスファイルのパッケージ単位・クラス単位の依存を表示する。JDK 8 で追加された | "The jdeps command shows the package-level or class-level dependencies of Java class files." / "The new jdeps command-line tool allows the developer to analyze class files"（JDK 8 の Tools Enhancements） | [67] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
+| A73 | ArchUnit はパッケージとクラスの依存を検査する。FreezingArchRule は既存の違反を記録し、以後は新しい違反だけを報告する。育ったプロジェクトではすぐ直せない数の違反が出る。古いコードベースにも使える | "ArchUnit can check dependencies between packages and classes" / "FreezingArchRule can help in these scenarios by recording all existing violations" / "When rules are introduced in grown projects, there are often" / "But ArchUnit can bring JPMS-like features to older code bases" | [68] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
+| A74 | Spring Modulith はモジュールの間に循環が無いことなどを検証する。紹介記事は Spring Boot 3.0・Java 17 を基準にする | "No cycles on the application module level"（リファレンス）。基準の環境は紹介記事 | [69] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
+| A75 | 特性化テストは現行の実際の振る舞いを記録する | "The purpose of characterization testing is to document your system's actual behavior" | [70] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A76 | DbUnit は DB を既知の状態にし、DB のデータを期待する値と比べられる | "puts your database into a known state between test runs" / "verify that your database data match an expected set of values" | [71] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A77 | ApprovalTests は結果のスナップショットを承認済みの出力と比べる | "Approval tests simplify this by taking a snapshot of the results" | [72] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A78 | JaCoCo は Java のカバレッジのライブラリ | "JaCoCo is a free code coverage library for Java" | [73] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A79 | PIT は Java と JVM 向けの変異テストのシステム | "PIT is a state of the art mutation testing system, providing" | [74] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A80 | Apache POI で Excel を読み書きできる。HWPF は Word 97(-2003) 形式の移植。制限事項の一覧は不足機能のすべてではない | "you can read and write MS Excel files using Java" / "HWPF is our port of the Microsoft Word 97 (-2003) file format" / "It is not intended to be complete list of every bug or missing feature" | [75] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.4 |
+| A81 | openpyxl は Excel ファイルのすべての要素を読むわけではなく、既存のファイルを開いて同じ名前で保存すると図形が失われる | "openpyxl does currently not read all possible items in an Excel file so shapes will be lost from existing files if they are opened and saved with the same name." | [76] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.4 |
+
 ---
 
 ## 3. カテゴリB：推定・著者見解（明示が必要な箇所）
@@ -295,6 +318,22 @@
 [59] P. Taghavi, S. Bhavani. "Spec Kit Agents: Context-Grounded Agentic Workflows". arXiv:2604.05278. https://arxiv.org/abs/2604.05278
 [60] O. Solozobov. "DEMM-Bench: A Cross-Regime Benchmark for Agent-Runtime Governance-Evidence Sufficiency". arXiv:2606.20634. https://arxiv.org/abs/2606.20634
 [61] Z. Zhao et al. "Skill-as-API: Confidential Multi-Agent Coordination for Agentic Software Engineering". arXiv:2609.01677. https://arxiv.org/abs/2609.01677
+### 既存モノリスの移行ガイド（`docs/guide-monolith-migration.md` で使用）
+[62] Martin Fowler. "Monolith First" (2015). https://martinfowler.com/bliki/MonolithFirst.html
+[63] Kirsten Westeinde. "Deconstructing the Monolith: Designing Software that Maximizes Developer Productivity" (2019). Shopify Engineering. https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity
+[64] Anthropic. "How Claude remembers your project". Claude Code Docs. https://code.claude.com/docs/en/memory
+[65] Apache Maven. "Guide to Working with Multiple Modules". https://maven.apache.org/guides/mini/guide-multiple-modules.html
+[66] Gradle. "Multi-Project Builds". https://docs.gradle.org/current/userguide/multi_project_builds.html
+[67] Oracle. "The jdeps Command". https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html ／ "Tools Enhancements in JDK 8". https://docs.oracle.com/javase/8/docs/technotes/tools/enhancements-8.html
+[68] ArchUnit. "ArchUnit User Guide". https://www.archunit.org/userguide/html/000_Index.html
+[69] Spring. "Spring Modulith Reference Documentation". https://docs.spring.io/spring-modulith/reference/ ／ "Introducing Spring Modulith" (2022). https://spring.io/blog/2022/10/21/introducing-spring-modulith
+[70] Michael Feathers. "Characterization Testing". https://michaelfeathers.silvrback.com/characterization-testing
+[71] DbUnit. https://www.dbunit.org/
+[72] ApprovalTests. https://approvaltests.com/
+[73] EclEmma. "JaCoCo Java Code Coverage Library". https://www.jacoco.org/jacoco/
+[74] PIT Mutation Testing. https://pitest.org/
+[75] Apache Software Foundation. "Apache POI". https://poi.apache.org/ ／ https://poi.apache.org/components/spreadsheet/limitations.html ／ https://poi.apache.org/components/index.html
+[76] openpyxl. https://openpyxl.readthedocs.io/en/stable/ ／ https://openpyxl.readthedocs.io/en/stable/tutorial.html
 ```
 
 > **番号 [26]-[31] が本リストに無い理由**: この番号は `docs/J-SIX.md` の参考文献セクションで
@@ -404,3 +443,9 @@ B29（著者提案）: evaluation-design.md、evaluation-example.md、templates/
 ## 2026-09-26 ローカル検証の追加確認
 
 B30（著者による合成試験）: docs/local-validation.mdとtools/experiments/。固定期待値36ケース、候補採点11例、局所のGit/暗号/故障注入、エンティティ変換の実行観測。実PJや実AI比較の結果ではない。Claude CLI公式資料 https://code.claude.com/docs/en/cli-reference を2026-09-26に確認し、支出到達時の停止と実請求の厳密上限保証を区別して実AI呼出しを未実施とした。
+
+## 2026-11-24 既存モノリスの移行ガイドの追加確認
+
+既存大規模モノリス移行ガイド（`docs/guide-monolith-migration.md`）の外部出典を、2.10 の A67〜A81 と参考文献 [62]〜[76] に登録した。2026-11-24 に各 URL を取得し、引用した記述が本文にあることを文字列で照合した（DbUnit は User-Agent を指定すると 406 を返すため、指定せずに取得した）。A は既存の 2.9 に続けて2章に、B は既存の B27〜B30 と同じく末尾の追記節に置いた。
+
+B31（著者提案・構想）: guide-monolith の移行段階 M0〜M3 と各段階の入口・出口の条件、対応表（`modules.yaml`）の形式の案、既存の違反を基準値として固定する境界の検査の扱い、モジュールの準備状況による自律度の上限、Excel 設計書の2層（セル番地付きの MD と全セルの情報）と書き戻しの手順、M2 以降の設計書の正本をモジュール単位で切り替える条件と Stage 3 との関係。いずれも実装・実案件への適用・効果の実測は無い。ガイド中の「著者の見解」「著者の理解」（障害の4分類、デプロイの分割より境界、バイトコード解析で拾えない依存、変異テストを全体にかける時間、Excel を正本にする理由など）もこの B31 に含める。
