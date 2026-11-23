@@ -179,7 +179,7 @@
 | A72 | jdeps はクラスファイルのパッケージ単位・クラス単位の依存を表示する。JDK 8 で追加された | "The jdeps command shows the package-level or class-level dependencies of Java class files." / "The new jdeps command-line tool allows the developer to analyze class files"（JDK 8 の Tools Enhancements） | [67] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
 | A73 | ArchUnit はパッケージとクラスの依存を検査する。FreezingArchRule は既存の違反を記録し、以後は新しい違反だけを報告する。育ったプロジェクトではすぐ直せない数の違反が出る。古いコードベースにも使える | "ArchUnit can check dependencies between packages and classes" / "FreezingArchRule can help in these scenarios by recording all existing violations" / "When rules are introduced in grown projects, there are often" / "But ArchUnit can bring JPMS-like features to older code bases" | [68] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
 | A74 | Spring Modulith はモジュールの間に循環が無いことなどを検証する。紹介記事は Spring Boot 3.0・Java 17 を基準にする | "No cycles on the application module level"（リファレンス）。基準の環境は紹介記事 | [69] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
-| A75 | 特性化テストは現行の実際の振る舞いを記録する | "The purpose of characterization testing is to document your system's actual behavior" | [70] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
+| A75 | 特性化テストは現行の実際の振る舞いを記録する。書籍は Pearson から 2004 年刊行 | "The purpose of characterization testing is to document your system's actual behavior" ／ 書籍の書誌 "By Michael Feathers" "Published Sep 22, 2004 by Pearson."（informit） | [70] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
 | A76 | DbUnit は DB を既知の状態にし、DB のデータを期待する値と比べられる | "puts your database into a known state between test runs" / "verify that your database data match an expected set of values" | [71] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
 | A77 | ApprovalTests は結果のスナップショットを承認済みの出力と比べる | "Approval tests simplify this by taking a snapshot of the results" | [72] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
 | A78 | JaCoCo は Java のカバレッジのライブラリ | "JaCoCo is a free code coverage library for Java" | [73] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
@@ -327,7 +327,7 @@
 [67] Oracle. "The jdeps Command". https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html ／ "Tools Enhancements in JDK 8". https://docs.oracle.com/javase/8/docs/technotes/tools/enhancements-8.html
 [68] ArchUnit. "ArchUnit User Guide". https://www.archunit.org/userguide/html/000_Index.html
 [69] Spring. "Spring Modulith Reference Documentation". https://docs.spring.io/spring-modulith/reference/ ／ "Introducing Spring Modulith" (2022). https://spring.io/blog/2022/10/21/introducing-spring-modulith
-[70] Michael Feathers. "Characterization Testing". https://michaelfeathers.silvrback.com/characterization-testing
+[70] Michael Feathers. "Characterization Testing". https://michaelfeathers.silvrback.com/characterization-testing ／ 書籍 Michael Feathers. "Working Effectively with Legacy Code". Pearson (2004). https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055
 [71] DbUnit. https://www.dbunit.org/
 [72] ApprovalTests. https://approvaltests.com/
 [73] EclEmma. "JaCoCo Java Code Coverage Library". https://www.jacoco.org/jacoco/
