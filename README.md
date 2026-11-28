@@ -64,6 +64,7 @@ J-SIX（Japanese SI Transformation）は、日本のSI業界で広く採用さ�
 |---|---|
 | [Phase 4 TDD ワークスルー](docs/walkthrough-phase4-tdd.md) | TDD サイクルの具体的なコマンド・プロンプト・出力例 |
 | [レガシーコード適用ガイド](docs/guide-legacy-code.md) | 既存コードベースへの J-SIX 段階的適用戦略 |
+| [既存大規模モノリス移行ガイド](docs/guide-monolith-migration.md) | 既存の大規模モノリスをモジュラーモノリスへ段階的に移す構想と、既存 Excel/Word 設計書の取り込み（**構想・未実装**） |
 
 ### 実証（動くサンプル）
 
@@ -157,7 +158,7 @@ L0         L1-L2             L2-L3                L3-L4
 | # | テーマ | 形態 | 状態 |
 |---|---|---|---|
 | 1 | J-SIX シリーズ記事（#0-#5） | Qiita/Zenn 記事 | ✅ 全6本公開済 |
-| 2 | 番外編記事（13本） | Qiita/Zenn 記事 | ✅ 全13本公開済 |
+| 2 | 番外編記事（14本） | Qiita/Zenn 記事 | ✅ 全14本公開済 |
 | 3 | CLAUDE.md テンプレート | テンプレート集 | ✅ 完成 |
 | 4 | ADR テンプレート・運用ガイド | テンプレート + ガイド | ✅ 完成 |
 | 5 | 設計書逆生成 Skill | Claude Code Skill | ✅ 完成 |
@@ -167,6 +168,7 @@ L0         L1-L2             L2-L3                L3-L4
 | 9 | [ケーススタディ #2](docs/case-study-02.md)（mutation score の実測） | 記事 + GitHub | ✅ 完成 |
 | 10 | 工程成果物テンプレート（IPA 27点）・組立定義・第2サンプル [monthly-billing](examples/monthly-billing/) | テンプレート + 実例 | ✅ 完成 |
 | 11 | [J-SIX Hub](docs/control-plane/)（大規模・複数チーム向けにプロセス適合性を中央で統制する構想） | 構想文書 + [リプレイ型サンプル](https://seckeyjp.github.io/j-six-hub/) + [ケーススタディ #3](docs/case-study-03.md) + [単一 PC の中央実行 PoC 設計](docs/control-plane/adr/0009-local-cli-execution-poc.md) | 構想中（リプレイのみ公開済み。CLI 実行基盤と PoC は未実装） |
+| 12 | [既存大規模モノリス移行ガイド](docs/guide-monolith-migration.md)（移行段階 M0〜M3、Excel 設計書の2層の取り込み、設計書の正本の扱い） | 構想文書 + 記事 | 構想（Plugin への取り込みは [ROADMAP](docs/ROADMAP.md) の N） |
 
 次フェーズ（実証・テンプレート実例・Plugin 実用拡張）の計画は [ROADMAP.md](docs/ROADMAP.md) を参照してください。
 
