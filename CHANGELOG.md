@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 移行ガイドに Anthropic 公式の大規模コードベースの推奨との対応を追加（2.1 移行段階と CC の設定、M0 の地図と担当者、対応表から CC の設定を生成する構想、Java の code intelligence、限界）。CLAUDE.md の読み込みの補足、3.2・7章の正本の表記を Excel/Word に統一、6.2 条件2 を doc-reverse-gen Skill の由来別の扱いに合わせた。出典 A82-A97・[77]-[80] を追加し、A69・B31 を更新
 - docs/guide-monolith-migration.md: 既存大規模モノリス移行ガイド（構想）。到達点をモジュラーモノリス、経路を移行段階 M0〜M3 とし、各段階の入口と出口の条件、M1 の作業（対応表、既存の違反を固定する境界の検査、回帰テスト、Excel 設計書の2層の取り込みと書き戻し、突き合わせ、自律度の上限）、M2 以降の設計書の正本をモジュール単位で切り替える条件の案と Stage 3 との関係を示した。構想であり、J-SIX の Phase・ゲート・自律度の定義と Plugin は変更していない。先に公開した番外編の記事 `j-six-monolith-migration` の本体にあたる
 - docs/J-SIX.md 付録A・B、README.md、docs/implementation-status.md、docs/guide-legacy-code.md: 移行ガイドへの案内を追加
 - README.md、docs/article-plan.md、index.html、docs/J-SIX.md 付録B: 番外編の記事 `j-six-monolith-migration`（14本目）を追加
