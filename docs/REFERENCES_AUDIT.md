@@ -2,7 +2,7 @@
 
 ## — 全ドキュメントの主張に対する根拠の整理 —
 
-**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした） / 2026-11-24（既存モノリス移行ガイド `docs/guide-monolith-migration.md` の出典を A67-A81、参考文献 [62]-[76]、著者の設計を B31 として追加）
+**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした） / 2026-11-24（既存モノリス移行ガイド `docs/guide-monolith-migration.md` の出典を A67-A81、参考文献 [62]-[76]、著者の設計を B31 として追加） / 2026-11-29（Anthropic 公式の大規模コードベースの推奨を A82-A98、参考文献 [77]-[80] として追加し、A69 と B31 を更新）
 
 2026-09-23 追記：レビュー R02・R04〜R09 の設計具体化を B25 に登録。新しい外部文献の確認・追加は行っていない。
 
@@ -166,14 +166,14 @@
 
 ### 2.10 既存モノリスの移行ガイド（構想文書で追加）
 
-使用箇所はいずれも `docs/guide-monolith-migration.md`（以下 guide-monolith）。確認日は 2026-11-24。
+使用箇所はいずれも `docs/guide-monolith-migration.md`（以下 guide-monolith）。確認日は 2026-11-24（A82〜A98 は 2026-11-29）。
 同じ出典は、先に公開した番外編の記事 `j-six-monolith-migration` でも使っている。ツールはいずれも機能を公式の文書で確認しただけで、実行していない。
 
 | # | 主張 | 引用した記述 | 出典 | 確認方法 | 使用箇所 |
 |---|---|---|---|---|---|
 | A67 | 成功したマイクロサービスの事例のほぼすべてが大きくなりすぎたモノリスの分割から始まった | "Almost all the successful microservice stories have started with a monolith that got too big and was broken up" | [62] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
 | A68 | Shopify は大きな Rails のコードベースを、1つのコードベースのままモジュラーモノリスへ進化させる方針を選んだ | "microservices would bring their own set of challenges." / "We chose to evolve Shopify into a modular monolith" | [63] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
-| A69 | CC はサブディレクトリの CLAUDE.md を、そのディレクトリのファイルを扱うときに読み込む。`.claude/rules/` の規則はパスで絞れる | "Instead of loading them at launch, Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory." / "Rules can be scoped to specific files using YAML frontmatter" | [64] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2 |
+| A69 | CC は起動したディレクトリとその祖先の CLAUDE.md を起動時に読み込み、サブディレクトリの CLAUDE.md を、そのディレクトリのファイルを扱うときに読み込む（起動時の読み込みは [78] の A91 も参照）。`.claude/rules/` の規則はパスで絞れる | "Instead of loading them at launch, Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory." / "Rules can be scoped to specific files using YAML frontmatter" / [78]: "Claude Code loads every [CLAUDE.md](https://code.claude.com/docs/en/memory.md) file from your working directory and every parent directory at launch, then loads each subdirectory's file [on demand]" | [64][78] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合（[78] の文は 2026-11-29 に照合） | guide-monolith §2、§2.1 |
 | A70 | Maven のマルチモジュール | "The mechanism in Maven that handles multi-module projects is referred to as the reactor." | [65] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §3.2 |
 | A71 | Gradle のマルチプロジェクト | "Gradle supports this through multi-project builds" | [66] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §3.2 |
 | A72 | jdeps はクラスファイルのパッケージ単位・クラス単位の依存を表示する。JDK 8 で追加された | "The jdeps command shows the package-level or class-level dependencies of Java class files." / "The new jdeps command-line tool allows the developer to analyze class files"（JDK 8 の Tools Enhancements） | [67] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.2 |
@@ -186,6 +186,23 @@
 | A79 | PIT は Java と JVM 向けの変異テストのシステム | "PIT is a state of the art mutation testing system, providing" | [74] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.3 |
 | A80 | Apache POI で Excel を読み書きできる。HWPF は Word 97(-2003) 形式の移植。制限事項の一覧は不足機能のすべてではない | "you can read and write MS Excel files using Java" / "HWPF is our port of the Microsoft Word 97 (-2003) file format" / "It is not intended to be complete list of every bug or missing feature" | [75] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.4 |
 | A81 | openpyxl は Excel ファイルのすべての要素を読むわけではなく、既存のファイルを開いて同じ名前で保存すると図形が失われる | "openpyxl does currently not read all possible items in an Excel file so shapes will be lost from existing files if they are opened and saved with the same name." | [76] | 2026-11-24 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.4 |
+| A82 | CC は埋め込みの索引を要せず、ファイルを辿り grep し参照を追って探す。出発点の文脈が無いと文脈の上限に当たる | "it traverses the file system, reads files, uses grep to find exactly what it needs, and follows references across the codebase" / "doesn’t require a codebase index to be built, maintained, or uploaded to a server" / "you’ll hit context-window limits before the work begins" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §1、§5.4 |
+| A83 | 公式の推奨は、エンジニアが主に書き、Git を使い、標準のディレクトリ構造に従うコードベースを前提にしている | "engineers are the primary codebase contributors, the repo uses Git, and code follows standard directory structures" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §1 |
+| A84 | サブディレクトリから起動することを勧める。テスト・lint のコマンドをサブディレクトリごとに絞る。依存が深いコンパイル言語のモノレポでは難しい | "Initializing in subdirectories, not at the repo root." / "CLAUDE.md files at the subdirectory level should specify the commands that apply to that part of the codebase" / "In compiled-language monorepos with deep cross-directory dependencies, per-subdirectory scoping is harder to achieve" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1 |
+| A85 | コードが従来のディレクトリ構造にまとまっていない場合、ルートに最上位のフォルダの一覧と1行の説明を書いた地図を置く | "For organizations where code isn’t consolidated in a conventional directory structure, a lightweight markdown file at the repo root listing each top-level folder with a one-line description" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1、§4 M0、§5.1 |
+| A86 | 読み取り専用のサブエージェントにサブシステムの地図を作らせてファイルに書き出し、主のエージェントが編集する | "spin up a read-only subagent to map a subsystem and write findings to a file, then have the main agent edit with the full picture" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1、§5.1 |
+| A87 | 最小の形は設定・権限・Plugin のマーケットプレイス・CLAUDE.md の規約に責任を持つ DRI。情報セキュリティを含む部門横断の作業部会を早く作る | "the minimum viable version is a DRI: one person with ownership over the Claude Code configuration" / "cross-functional working groups early by bringing together engineering, information security, and governance representatives" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §4 M0 |
+| A88 | 規制業界などでは、承認した Skill、必須のコードレビュー、限定した初期アクセスから始め、信頼に応じて広げる | "starting with a defined set of approved skills, required code review processes, and limited initial access, and expand as confidence builds" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §5.6 |
+| A89 | 数十万のフォルダと数百万のファイル、Git 以外のバージョン管理のレガシーでは、階層型の CLAUDE.md でも破綻し得る。レガシーには COBOL の記事を案内 | "codebases with hundreds of thousands of folders and millions of files, or legacy systems on non-git version control" / "For legacy estates see how AI is breaking the cost barrier to COBOL modernization" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §8 |
+| A90 | 開始時の Hook でモジュールに合う文脈を読み込める | "A start hook can load team-specific context dynamically so every developer gets the right setup for their module" | [77] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1 |
+| A91 | ルートから起動すると、ルートの CLAUDE.md だけを起動時に読み、サブディレクトリの CLAUDE.md は必要になったときに読む | "Root only; subdirectory files load on demand" | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2、§2.1 |
+| A92 | path-scoped rules は散らばったパスに当たる規則に向く。Skill は paths で絞れ、ディレクトリ配下の Skill はそのディレクトリのファイルで読み込まれる | "the same rule applies to many scattered paths" / "takes glob patterns, and Claude loads the skill automatically when it works with matching files" / "When Claude works on a file in `packages/api/`, it loads the api-testing skill." | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1 |
+| A93 | 生成物・ベンダーのコードは Read の拒否で開かせない。settings.json は親から継承されない。相対パターンは作業ディレクトリ基準。再帰検索とサブプロセスは覆わない | "add `Read` deny rules in `permissions.deny` to block Claude from opening those files" / "that file isn't inherited from parent directories" / "anchor at the session's current working directory" / "A Bash search such as `grep -r` or `find` over a directory that contains denied files still includes them in its output." / "Deny rules don't cover subprocesses that open files themselves." | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1、§7 |
+| A94 | claudeMdExcludes はパスや glob で CLAUDE.md を読み込ませない。sparsePaths は指定したディレクトリだけを worktree に書き出す | "The `claudeMdExcludes` setting skips specific files by path or glob pattern so they never load." / "the `worktree.sparsePaths` setting uses git sparse-checkout to write only the listed directories plus root-level files to disk" | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1 |
+| A95 | SessionStart の Hook で、起動した場所の担当の Plugin を案内できる。code intelligence には各開発者の環境に言語サーバーが要る | "hook](https://code.claude.com/docs/en/hooks#sessionstart) can close that gap" / "Code intelligence plugins require the language's language server binary on each developer's machine." | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1、§5.2 |
+| A96 | Java の code intelligence Plugin は jdtls-lsp で、Eclipse JDT.LS の jdtls が要る。ターミナルのセッションで動き、クラウドのセッションでは言語サーバーを起動しない | "`jdtls`, from Eclipse JDT.LS" / "Code intelligence plugins work in terminal sessions." / "Claude Code doesn't start plugin language servers, so Claude gets no diagnostics or code navigation there" | [79] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §2.1、§5.2 |
+| A97 | Anthropic は COBOL の近代化の記事を公開している | "How AI helps break the cost barrier to COBOL modernization" | [80] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §8 |
+| A98 | 公式文書はリポジトリごとの設定を扱い、組織的な展開と所有権はブログに譲る。作業が複数のパッケージにまたがる場合はルートから起動する | "organizational rollout patterns and ownership models that sit above the per-repository configuration on this page" / "Tasks span multiple packages or subsystems" | [78] | 2026-11-29 に URL を取得し、引用の記述が本文にあることを文字列で照合 | guide-monolith §1、§2.1 |
 
 ---
 
@@ -334,6 +351,10 @@
 [74] PIT Mutation Testing. https://pitest.org/
 [75] Apache Software Foundation. "Apache POI". https://poi.apache.org/ ／ https://poi.apache.org/components/spreadsheet/limitations.html ／ https://poi.apache.org/components/index.html
 [76] openpyxl. https://openpyxl.readthedocs.io/en/stable/ ／ https://openpyxl.readthedocs.io/en/stable/tutorial.html
+[77] Anthropic. "How Claude Code works in large codebases: Best practices and where to start" (2026-05-14). Claude Blog. https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start
+[78] Anthropic. "Set up Claude Code in a monorepo or large codebase". Claude Code Docs. https://code.claude.com/docs/en/large-codebases
+[79] Anthropic. "Code intelligence". Claude Code Docs. https://code.claude.com/docs/en/plugins/code-intelligence
+[80] Anthropic. "How AI helps break the cost barrier to COBOL modernization". https://claude.com/resources/articles/how-ai-helps-break-cost-barrier-cobol-modernization
 ```
 
 > **番号 [26]-[31] が本リストに無い理由**: この番号は `docs/J-SIX.md` の参考文献セクションで
@@ -448,4 +469,8 @@ B30（著者による合成試験）: docs/local-validation.mdとtools/experimen
 
 既存大規模モノリス移行ガイド（`docs/guide-monolith-migration.md`）の外部出典を、2.10 の A67〜A81 と参考文献 [62]〜[76] に登録した。2026-11-24 に各 URL を取得し、引用した記述が本文にあることを文字列で照合した（DbUnit は User-Agent を指定すると 406 を返すため、指定せずに取得した）。A は既存の 2.9 に続けて2章に、B は既存の B27〜B30 と同じく末尾の追記節に置いた。
 
-B31（著者提案・構想）: guide-monolith の移行段階 M0〜M3 と各段階の入口・出口の条件、対応表（`modules.yaml`）の形式の案、既存の違反を基準値として固定する境界の検査の扱い、モジュールの準備状況による自律度の上限、Excel 設計書の2層（セル番地付きの MD と全セルの情報）と書き戻しの手順、M2 以降の設計書の正本をモジュール単位で切り替える条件と Stage 3 との関係。いずれも実装・実案件への適用・効果の実測は無い。ガイド中の「著者の見解」「著者の理解」（障害の4分類、デプロイの分割より境界、バイトコード解析で拾えない依存、変異テストを全体にかける時間、Excel を正本にする理由など）もこの B31 に含める。
+B31（著者提案・構想）: guide-monolith の移行段階 M0〜M3 と各段階の入口・出口の条件、対応表（`modules.yaml`）の形式の案、既存の違反を基準値として固定する境界の検査の扱い、モジュールの準備状況による自律度の上限、Excel 設計書の2層（セル番地付きの MD と全セルの情報）と書き戻しの手順、M2 以降の設計書の正本をモジュール単位で切り替える条件と Stage 3 との関係。いずれも実装・実案件への適用・効果の実測は無い。ガイド中の「著者の見解」「著者の理解」（障害の4分類、デプロイの分割より境界、バイトコード解析で拾えない依存、変異テストを全体にかける時間、Excel を正本にする理由など）もこの B31 に含める。 2026-11-29 の追加: 公式の推奨の仕組みを「ディレクトリで効くもの」「パスの指定で効くもの」「構造によらないもの」に分け、M1 ではルートから起動する前提で rules と Skill の `paths` を主に使うとする当てはめ（guide-monolith §2.1）、対応表から rules と Skill の `paths` を生成し、モジュールごとの `Read` の拒否は M2 以降とする構想と、他のモジュールの `Read` の拒否が公式の用途からの拡張であること（§2.1、§7）、対応表をコードベースの地図の拡張と位置づける見方（§5.1）、地図と DRI を M0 の出口に当てはめたこと（§4）、xlsx のままでは探索に入らないという MD 化の理由（§5.4）、組織の統制の助言と自律度の上限が同じ向きだという見方（§5.6）、Git 以外のバージョン管理が日本の既存案件に残る場合があること（§8）。いずれも未検証。
+
+## 2026-11-29 公式の大規模コードベースの推奨の追加確認
+
+Anthropic のブログ記事 [77]（2026-05-14）、Claude Code Docs の large-codebases [78] と code intelligence [79]、ブログが案内する COBOL の近代化の記事 [80] を、2026-11-29 に取得し、guide-monolith で引用・言い換えた記述を 2.10 の A82〜A98 に登録した。引用した記述は、取得した本文（ブログと COBOL の記事は HTML から本文を抜き出したもの、文書は Markdown 版）に文字列で含まれることを照合した。A69 は、起動時の読み込みを補足した本文に合わせて主張・引用（[78] の文を併記）・使用箇所を更新した。著者の当てはめは B31 に追記した。
