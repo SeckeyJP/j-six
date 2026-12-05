@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 2.1 に、ディレクトリと一致するモジュールの中だけで済む作業ではサブディレクトリから起動してよいことを追加し、`claudeMdExcludes` の指定を「パスや glob」に直した。A98 の引用、2.10 の導入文（記事で使う出典の範囲）、B31 を更新。5.4 の MD にする理由を「grep の探索に掛からない」に絞り、冒頭の改訂日を足した
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 移行ガイドに Anthropic 公式の大規模コードベースの推奨との対応を追加（2.1 移行段階と CC の設定、M0 の地図と担当者、M2 の出口の項目、対応表から CC の設定を生成する構想、Java の code intelligence、限界）。出典 A82-A98・[77]-[80] を追加
 - docs/guide-monolith-migration.md: 既存大規模モノリス移行ガイド（構想）。到達点をモジュラーモノリス、経路を移行段階 M0〜M3 とし、各段階の入口と出口の条件、M1 の作業（対応表、既存の違反を固定する境界の検査、回帰テスト、Excel 設計書の2層の取り込みと書き戻し、突き合わせ、自律度の上限）、M2 以降の設計書の正本をモジュール単位で切り替える条件の案と Stage 3 との関係を示した。構想であり、J-SIX の Phase・ゲート・自律度の定義と Plugin は変更していない。先に公開した番外編の記事 `j-six-monolith-migration` の本体にあたる
 - docs/J-SIX.md 付録A・B、README.md、docs/implementation-status.md、docs/guide-legacy-code.md: 移行ガイドへの案内を追加
