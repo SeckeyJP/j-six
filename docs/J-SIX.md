@@ -928,7 +928,7 @@ Phase 6の `doc-reverse-gen` SkillでMarkdownの納品物を作る。Excel/Word�
 | 9 | 証跡パッケージ（顧客納品対応） | GitHub（evidence-pack Skill） | ✅ 完成 |
 | 10 | mutation testing × PBT の実測（ケーススタディ #2） | 記事 + GitHub | ✅ 完成 |
 | 11 | 工程成果物テンプレート（IPA 27点）・組立定義・第2サンプル | GitHub（templates / examples） | ✅ 完成 |
-| 12 | J-SIX Hub（大規模・複数チーム向けに、提出された成果物と証跡を照合してプロセス適合性を統制する構想。提出・照合型への転換を ADR-0010 で提案中） | GitHub（構想文書 + リプレイ型サンプル + ケーススタディ #3 + 単一 PC の中央実行 PoC 設計） | 構想中。公開リプレイは公開済み。単一 PC の中央実行 PoC（F18 の検証）は固定合成タスクの dry run・工程判定・Git 台帳・成果物照合・localhost API／画面・CLI adapter を実装済みで、実 CLI での全工程成功は未検証。提出・照合型の Hub は未実装（`docs/control-plane/`） |
+| 12 | J-SIX Hub（大規模・複数チーム向けに、提出された成果物と証跡を照合してプロセス適合性を統制する構想。提出・照合型への転換を ADR-0010 で提案中） | GitHub（構想文書 + リプレイ型サンプル + ケーススタディ #3 + 単一 PC の中央実行 PoC 設計） | 構想中。公開リプレイは公開済み。単一 PC の中央実行 PoC（F18 の検証）は、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装済み。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない（PoC の実装状況の出典は j-six-hub の [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）。同 README の構想の記述は中央実行型に基づき、提出・照合型への改訂は Hub 側の後続の作業）。提出・照合型の Hub は未実装（`docs/control-plane/`） |
 | 13 | 既存大規模モノリスの移行（モジュラーモノリスへの段階的移行と Excel 設計書の取り込み） | 記事 + GitHub（構想文書） | 構想（記事は公開済、`docs/guide-monolith-migration.md` は構想文書。Plugin は未実装） |
 
 次フェーズの改善計画は補足資料の ROADMAP（`docs/ROADMAP.md`）に整理している。

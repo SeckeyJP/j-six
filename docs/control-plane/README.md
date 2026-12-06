@@ -1,6 +1,6 @@
 # J-SIX Hub（構想）
 
-**Author**: H.Sekita | **状態**: 構想段階（本ディレクトリの内容はすべて仮説であり、実装・実証されたものではない）。統制の方式を中央実行型から**提出・照合型**に改めることを [ADR-0010](adr/0010-submission-and-verification.md) で提案中
+**Author**: H.Sekita | **状態**: 構想段階（本ディレクトリの構想・設計はすべて仮説であり、実装・実証されたものではない。別リポジトリの PoC の実装状況は「[関係するリポジトリ](#関係するリポジトリ)」を参照）。統制の方式を中央実行型から**提出・照合型**に改めることを [ADR-0010](adr/0010-submission-and-verification.md) で提案中
 
 J-SIX Hub は、J-SIX を大規模・複数チーム・複数ベンダーの案件に適用するための構想である。旧称は J-SIX Control Plane。
 J-SIX 本体は、個人〜小規模チームが Claude Code Plugin として使う前提で設計されている。大規模案件では次の問題が起きると考えている。
@@ -10,6 +10,12 @@ J-SIX 本体は、個人〜小規模チームが Claude Code Plugin として使
 - 承認・レビュー・ゲート判定・証跡が各自の PC とリポジトリに散在し、横断的に見えない
 
 ## 一文定義
+
+提出・照合型（[ADR-0010](adr/0010-submission-and-verification.md) で提案中）:
+
+> 各組織が提出した成果物・検査結果・承認・来歴を、プロセス側の宣言に基づいて照合し、統制点ごとの判定と記録によって、複数チーム・複数ベンダーにまたがるプロセス適合性の説明と逸脱回収を支援する開発基盤の構想。
+
+### 中央実行型の構想（ADR-0005）での一文定義
 
 > J-SIX の工程と AI エージェントの実行を管理し、対象・版・証拠に基づくプロセス適合性の判断と、複数チーム・複数ベンダーにまたがる逸脱回収を支援する開発基盤の構想。
 
@@ -48,7 +54,7 @@ Hub は AI を実行せず、マージもしない。各組織は自分の環境
   Spec / ADR / コード / テスト / 逆生成設計書
 ```
 
-この図は複数主体への将来構想であり、現行の[リプレイ型サンプル](https://github.com/SeckeyJP/j-six-hub)は AI を起動しない。単一 PC 上で Hub がローカル CLI を投入する限定的 PoC は[ADR-0009](adr/0009-local-cli-execution-poc.md)に分ける。PoC も現時点では設計のみで、中央実行の強制力を実証していない。
+この図は複数主体への将来構想であり、現行の[リプレイ型サンプル](https://github.com/SeckeyJP/j-six-hub)は AI を起動しない。単一 PC 上で Hub がローカル CLI を投入する限定的 PoC は[ADR-0009](adr/0009-local-cli-execution-poc.md)に分ける。PoC は合成タスクに限った一部の機能を実装しているが（下記「関係するリポジトリ」）、実 CLI の接続は未実装で、中央実行の強制力を実証していない。
 
 構想の詳細（課題、状態モデルとスイムレーン図、関連研究とポジショニング、仮説と評価計画、課題と制約）は [concept.md](concept.md) にまとめている。
 
@@ -83,9 +89,9 @@ D2 は独自の認証基盤を作らないという位置付けであり、既�
 | リポジトリ | 置くもの |
 |---|---|
 | `SeckeyJP/j-six`（本リポジトリ） | 構想文書・ADR（本ディレクトリ）、プロセス定義 [`process/`](../../process/) |
-| `SeckeyJP/j-six-hub` | リプレイ型サンプル Web アプリ（https://seckeyjp.github.io/j-six-hub/ ）、リプレイ用イベントデータ（MIT） |
+| `SeckeyJP/j-six-hub` | リプレイ型サンプル Web アプリ（https://seckeyjp.github.io/j-six-hub/ ）、リプレイ用イベントデータ（MIT）。単一 PC の中央実行 PoC（`scripts/poc/` の実装とテスト、`docs/specs/` の要求・設計 Spec） |
 
-`j-six-hub` のローカル中央実行 PoC（[ADR-0009](adr/0009-local-cli-execution-poc.md)）は、公開リプレイとは別の仕様である。固定合成タスクの dry run、工程判定、Git 台帳、成果物照合、localhost API／画面、CLI adapter を実装済みで、実 CLI での全工程成功は未検証である。D10（提案中）では F18 の検証として位置づける。公開 Pages のリプレイが実行器に変わったことを意味しない。提出・照合型の Hub は未実装である。
+`j-six-hub` のローカル中央実行 PoC（[ADR-0009](adr/0009-local-cli-execution-poc.md)）は、公開リプレイとは別の仕様である。同リポジトリの [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）によれば、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装している。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない。同 README の構想の記述は中央実行型に基づき、提出・照合型への改訂は Hub 側の後続の作業で行う。D10（提案中）では、この PoC を F18 の検証として位置づける。公開 Pages のリプレイが実行器に変わったことを意味しない。提出・照合型の Hub は未実装である。
 
 ## 判定条件の具体化
 

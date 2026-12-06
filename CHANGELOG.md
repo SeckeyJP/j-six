@@ -11,8 +11,10 @@ All notable changes to this project will be documented in this file.
   - プロセス側に必要な要素（Hub-readiness HR-1〜12）、Hub の機能（F1〜F20）と段階導入、共通状態モデル、説明責任パックを定義した。
   - 中央実行は任意の強化機能 F18 とし、単一 PC の PoC（ADR-0009）はその検証として位置づけた。
   - ADR-0003 に、Hub が所有する語彙3種を定める第4項（提案中）を加えた。
-  - ADR-0005 は、ADR-0010 の承認時に置換される旨をステータスに記した。ADR-0006〜0009、`concept.md`、`execution-contract.md`、`decision-scenarios.md`、`process/README.md` に関係を注記し、README の決定事項に D10（提案中）を加えた。
+  - ADR-0005 は、ADR-0010 が承認された場合に置換される旨をステータスに記した。ADR-0006〜0009、`concept.md`、`execution-contract.md`、`decision-scenarios.md`、`process/README.md` に関係を注記し、README の決定事項に D10（提案中）を加えた。
   - `README.md`「今後の展開」、`docs/J-SIX.md` 付録B、`docs/ROADMAP.md`（H6 の状態、H7 の追加）の Hub の説明と実装状況を揃えた。
+  - ADR-0009 のステータス節に、PoC の実装状況を j-six-hub の main（2026-12-06 確認）の README に基づいて記した（ADR のステータスとは別に記す）。`docs/control-plane/README.md`・`concept.md` §2 の PoC の状態の記述も同じ根拠に合わせた。
+  - `docs/implementation-status.md` の Hub の行と、`docs/REFERENCES_AUDIT.md`（著者の設計 B32）を更新した。
   - J-SIX の Phase・ゲート定義と `process/jsix-process.yaml` は変更しない。判断はすべて著者案で、定量データはない。
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 2.1 に、ディレクトリと一致するモジュールの中だけで済む作業ではサブディレクトリから起動してよいことを追加し、`claudeMdExcludes` の指定を「パスや glob」に直した。A98 の引用、2.10 の導入文（記事で使う出典の範囲）、B31 を更新。5.4 の MD にする理由を「grep の探索に掛からない」に絞り、冒頭の改訂日を足した
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: 移行ガイドに Anthropic 公式の大規模コードベースの推奨との対応を追加（2.1 移行段階と CC の設定、M0 の地図と担当者、M2 の出口の項目、対応表から CC の設定を生成する構想、Java の code intelligence、限界）。出典 A82-A98・[77]-[80] を追加

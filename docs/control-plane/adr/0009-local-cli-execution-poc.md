@@ -2,7 +2,9 @@
 
 ## ステータス
 
-提案中（単一 PC・合成入力の PoC 設計。実装・実証前）。[ADR-0010](0010-submission-and-verification.md)（提案中）では、本 PoC を中央実行器 F18 の検証として位置づける
+提案中（単一 PC・合成入力の PoC 設計）。[ADR-0010](0010-submission-and-verification.md)（提案中）では、本 PoC を中央実行器 F18 の検証として位置づける。
+
+PoC の実装状況（ADR のステータスとは別に記す）: `j-six-hub` の [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）によれば、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装している。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続（本 ADR の判断の中心）は未実装である。中央実行の強制力は実証していない
 
 ## 日付
 
@@ -40,4 +42,4 @@ PoC は CLI の版・認証・非対話権限と利用枠の変動を起動前�
 ## 関連
 
 - [構想](../concept.md)、[ADR-0001](0001-git-as-source-of-truth.md)、[ADR-0005](0005-central-execution-with-local-fallback.md)、[ADR-0006](0006-trust-boundaries-and-policy.md)、[ADR-0007](0007-execution-recovery.md)
-- `j-six-hub/docs/specs/local-execution-requirement-spec.md`、`local-execution-design-spec.md`（別リポジトリで作成する未実装 PoC 仕様）
+- `j-six-hub/docs/specs/local-execution-requirement-spec.md`、`local-execution-design-spec.md`（別リポジトリの PoC 仕様。実装状況は上のステータス節）

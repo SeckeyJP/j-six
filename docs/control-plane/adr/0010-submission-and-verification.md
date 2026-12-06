@@ -6,7 +6,7 @@
 
 ## 日付
 
-2026-10-26
+2026-12-06
 
 ## コンテキスト（背景）
 
@@ -56,17 +56,23 @@
 - 保証できないことが残る。統制点内部の作業順序、履歴・分離に依存する検査、申告の真正性、候補木の中での検査設定・コードによる弱体化である。所有権と増加検出で補うが、なくならない。
 - 導入コストは「低い」とは言えない。ホスティング adapter 層、Program 管理 CI の所有・容量、ミラー、IF 差分判定器、来歴提出クライアント、各組織での権限付与と Hub API 認証の交渉が要る。
 - 中央実行型の構想の仮説（[concept.md §7](../concept.md#7-仮説と評価計画)）のうち、H-1「中央で強制すると逸脱が減る」は、方式の変更で検証対象が変わる。
+- `process/jsix-process.yaml` にある `origin: hub-concept` の要素（[ADR-0003](0003-dependency-direction-and-process-as-data.md) 第4項に列挙した9件）は、J-SIX 側のデータとしてそのまま残す。このうち `state_machines.task` と `deviations` の `local_fallback` は中央実行を前提とする記述である（[構想 §2.3](../governance-concept.md#23-j-six-の-processjsix-processyaml-との対応)）。共通状態モデルとの対応は yaml 本体を変えない別ファイルで持ち、yaml 側の状態名の見直しは [構想 §10](../governance-concept.md#10-j-six-側への示唆未反映の提案) の示唆として別に提案する。本 ADR は yaml を変更しない。
 
-### ステータスの遷移
+### 将来の注意事項
 
-- 本 ADR が提案中の間は、ADR-0005 を置換済みとは扱わない。ADR-0005 は「提案中（本 ADR の承認時に置換される）」と表示する。
+ステータスの遷移規則:
+
+- 本 ADR が提案中の間は、ADR-0005 を置換済みとは扱わない。ADR-0005 は「提案中（ADR-0010 が承認された場合は ADR-0010 により置換される）」と表示する。
+- 本 ADR が却下された場合は、ADR-0005 の表示から置換の予定を外す。
 - 本 ADR のステータスを「承認」に変える変更では、同じ変更の中で次を行う。
-  - ADR-0005 のステータスを「ADR-0010 により置換」に改める。
-  - [README](../README.md) の決定事項 D7・D8 を更新する。
+  - ADR-0005 のステータスを、ADR テンプレートの語彙に合わせて「非推奨（ADR-0010 により置換）」に改める。
+  - [README](../README.md) の決定事項 D7・D8 を更新する（D7 は F18 でのみ再検討、D8 は D10 で置換）。
   - [ADR-0003](0003-dependency-direction-and-process-as-data.md) 第4項のステータスを見直す。
 
-### 関係する文書
+## 関連
 
 - 構想の本文: [governance-concept.md](../governance-concept.md)
-- Hub が所有する語彙3種（節目テンプレート、共通状態モデル、HR 宣言スキーマ）: [ADR-0003](0003-dependency-direction-and-process-as-data.md) 第4項
+- [ADR-0003](0003-dependency-direction-and-process-as-data.md) 第4項: Hub が所有する語彙3種（節目テンプレート、共通状態モデル、HR 宣言スキーマ）と、変更しない yaml の要素
+- [ADR-0005](0005-central-execution-with-local-fallback.md): 置換を提案する中央実行型の判断
+- [ADR-0009](0009-local-cli-execution-poc.md): 単一 PC の中央実行 PoC。本 ADR では F18 の検証として位置づける
 - 信頼境界・実行要求の復旧・証跡署名（[ADR-0006](0006-trust-boundaries-and-policy.md)〜[ADR-0008](0008-evidence-envelope.md)）、[実行・判定契約](../execution-contract.md)の扱い: [構想 §8](../governance-concept.md#8-中央実行型の構想との対応維持変更降格)
