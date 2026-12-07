@@ -2,7 +2,7 @@
 
 ## — 全ドキュメントの主張に対する根拠の整理 —
 
-**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした） / 2026-11-24（既存モノリス移行ガイド `docs/guide-monolith-migration.md` の出典を A67-A81、参考文献 [62]-[76]、著者の設計を B31 として追加） / 2026-11-29（Anthropic 公式の大規模コードベースの推奨を A82-A98、参考文献 [77]-[80] として追加し、A69 と B31 を更新） / 2026-12-05（A98 にサブディレクトリから起動する場合の引用を追加し、2.10 の導入文と B31 を更新）
+**監査日**: 2026-03-29（初版） / 2026-04-18（v2.0 改訂時に更新） / 2026-06-14（鮮度レビュー: 出典リンク・数値の有効性を再確認、変更なし） / 2026-09-10（v2.1 改訂: 品質ゲート関連の出典 A36-A43 を追加、四半期鮮度レビューを実施） / 2026-09-19（工程成果物テンプレートの追加に伴い、IPA 合意形成ガイドと国税庁 Q&A を A44-A46 として追加。非機能要件の分類に伴い IPA 非機能要求グレードを A47-A48 として追加） / 2026-09-20（[3] の一次情報を再確認し、公開日と連続自律アクション数を訂正。参考文献一覧の  / 2026-09-22（追加調査: ICSSP 2024・JSEP を確認し A65・A66 を追加。IEEE 掲載3件の書誌を確定。隣接研究 [60][61] を A63・A64 として追加） / 2026-09-22（J-SIX Hub 構想 `docs/control-plane/concept.md` の関連研究を A49-A62、著者見解を B21-B23、参考文献 [35]-[59] として追加。Unpaywall 等の外部 API には識別情報を送らない運用とした） / 2026-11-24（既存モノリス移行ガイド `docs/guide-monolith-migration.md` の出典を A67-A81、参考文献 [62]-[76]、著者の設計を B31 として追加） / 2026-11-29（Anthropic 公式の大規模コードベースの推奨を A82-A98、参考文献 [77]-[80] として追加し、A69 と B31 を更新） / 2026-12-05（A98 にサブディレクトリから起動する場合の引用を追加し、2.10 の導入文と B31 を更新） / 2026-12-06（J-SIX Hub の提出・照合型の構想 `docs/control-plane/governance-concept.md` と ADR-0010 を著者の設計 B32 として追加。参考文献の追加なし。A53・A54 の使用箇所に governance-concept を追記）
 
 2026-09-23 追記：レビュー R02・R04〜R09 の設計具体化を B25 に登録。新しい外部文献の確認・追加は行っていない。
 
@@ -145,8 +145,8 @@
 | A50 | SASE は硬直した普遍的プロセスを避けるが、組織が定義するプロセスをタスクごとの上書きを記録したうえで使うことは認める | "SE is a "wicked problem" where rigid, universal processes are futile."（§1）／"This process can be defined at an organizational level by process engineers (e.g., for regulatory purposes) and optionally overridden by the coach for a specific ticket, with the override being recorded."（§4.2.3） | [35] | 同上 | concept §6.1 |
 | A51 | SASE は PSEE・Osterweil を参照していない | v1・v3 の本文と参考文献に "Osterweil" "process-centered" "PSEE" が出現しない | [35] | 同上（全文検索） | concept §6.1 |
 | A52 | ソフトウェアプロセスをソフトウェアとして記述する研究の系譜と PSEE | 書誌のみ使用 | [36][37][38][39][40] | Crossref / OpenAlex の DOI メタデータ。[36] は本文 PDF のみ確認（7.1） | concept §6.2 |
-| A53 | プロセス支援システムは広く普及せず、主要な欠点の一つは想定外の状況への対処の仕組みが不十分なことだった | "One of their major drawbacks is that they do not offer adequate mechanisms to cope with unforeseen situations. They are good at supporting business processes if all proceeds as expected, but if an unexpected situation is met, which would require one to deviate from the process model, they often become more an obstacle than a help." | [41] | OpenAlex の抄録（本文は未読） | concept §4.3, §6.2 |
-| A54 | 逸脱と不整合の許容はプロセス技術の本質的な要件である | 抄録 | [42] | OpenAlex の抄録 | concept §6.2 |
+| A53 | プロセス支援システムは広く普及せず、主要な欠点の一つは想定外の状況への対処の仕組みが不十分なことだった | "One of their major drawbacks is that they do not offer adequate mechanisms to cope with unforeseen situations. They are good at supporting business processes if all proceeds as expected, but if an unexpected situation is met, which would require one to deviate from the process model, they often become more an obstacle than a help." | [41] | OpenAlex の抄録（本文は未読） | concept §4.3, §6.2、governance-concept §1.3（DP-5） |
+| A54 | 逸脱と不整合の許容はプロセス技術の本質的な要件である | 抄録 | [42] | OpenAlex の抄録 | concept §6.2、governance-concept §1.3（DP-5） |
 | A55 | MetaGPT は SOP をプロンプト列に埋め込む | "MetaGPT encodes Standardized Operating Procedures (SOPs) into prompt sequences…"（抄録）。"Code = SOP(Team)" は論文ではなく GitHub README の表現なので使わない | [43] | arXiv PDF | concept §6.3 |
 | A56 | ChatDev はウォーターフォールモデルに倣い、設計・コーディング・テストを順に進める | "ChatDev thus adopts the core principles of the waterfall model…"（arXiv v5, p.3） | [44] | arXiv PDF、ACL Anthology の書誌 | concept §6.3 |
 | A57 | GitHub Agent HQ / Enterprise AI Controls の統制の中心はポリシー・監査ログ・アクセス管理・カスタムエージェント定義 | 公式ブログ・Changelog | [45][46] | 公式ページ（要約ツール経由で閲覧。引用文の逐語照合は未実施のため、concept では引用せず要旨のみ記載） | concept §6.5 |
@@ -474,3 +474,9 @@ B31（著者提案・構想）: guide-monolith の移行段階 M0〜M3 と各段
 ## 2026-11-29 公式の大規模コードベースの推奨の追加確認
 
 Anthropic のブログ記事 [77]（2026-05-14）、Claude Code Docs の large-codebases [78] と code intelligence [79]、ブログが案内する COBOL の近代化の記事 [80] を、2026-11-29 に取得し、guide-monolith で引用・言い換えた記述を 2.10 の A82〜A98 に登録した。引用した記述は、取得した本文（ブログと COBOL の記事は HTML から本文を抜き出したもの、文書は Markdown 版）に文字列で含まれることを照合した。A69 は、起動時の読み込みを補足した本文に合わせて主張・引用（[78] の文を併記）・使用箇所を更新した。著者の当てはめは B31 に追記した。
+
+## 2026-12-06 提出・照合型の構想と ADR-0010 の追加確認
+
+J-SIX Hub の統制方式を提出・照合型に改める構想（`docs/control-plane/governance-concept.md`）と ADR-0010 を追加した。外部の文献は既存の参考文献（[41][42] など。番号は concept.md と同じ体系）だけを参照し、新しい参考文献は登録していない。規格や成熟度モデルとの対応付けは行っていない。
+
+B32（著者提案・構想）: governance-concept の提出・照合型の統制（§4。Hub は AI を実行せずマージもせず、提出された成果物・検査結果・承認・来歴を3つの統制点で照合・記録する）、保証範囲の4区分と保証できないこと（§1.2）、設計原則 DP-1〜DP-8（§1.3）、プロセス定義の4層と Hub-readiness HR-1〜12（§2）、AI ネイティブ開発プロセスの参照モデル（§3）、共通状態モデル（§5）、Hub の機能 F1〜F20 と段階導入（§6）、説明責任パック（§7）、中央実行型の構想との対応（§8）、既存 PoC 資産の扱い（§9）、J-SIX 側への示唆（§10）。ADR-0010 の判断と、ADR-0003 第4項（Hub が所有する語彙3種）もこの B32 に含める。日本の SI 実務に関する記述は著者の経験則であり、いずれも実装・実案件への適用・効果の実測は無い。

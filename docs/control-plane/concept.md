@@ -4,8 +4,10 @@
 
 > 本書は J-SIX の補足資料であり、**構想段階の仮説**を記述する。J-SIX Hub は実装されておらず、
 > 本書に書く効果はいずれも検証されていない。数値による効果の主張はしない。
-> 決定事項（D1〜D9）とその ADR は [README](README.md) を参照。
+> 決定事項（D1〜D10）とその ADR は [README](README.md) を参照。
 > 本書と [J-SIX 本体](../J-SIX.md) が矛盾する場合は J-SIX 本体を正とする。
+>
+> **中央実行型の構想**（[ADR-0005](adr/0005-central-execution-with-local-fallback.md)）。統制の方式を提出・照合型に改めることを [ADR-0010](adr/0010-submission-and-verification.md) で提案中であり、その本文は [governance-concept.md](governance-concept.md) にある。本書の §1〜§5 は、ADR-0010 が承認されるまで置換されない。§6（関連研究）と §7（仮説と評価計画）は、提出・照合型でも参照する。ただし §7 の仮説は再編の対象である（[governance-concept.md §8](governance-concept.md#8-中央実行型の構想との対応維持変更降格)）。§2 の単一 PC の中央実行 PoC の段落は 2026-09 時点の記述であり、現状の実装状況は [README](README.md#関係するリポジトリ) と [ADR-0009](adr/0009-local-cli-execution-poc.md) を参照。
 
 ---
 
@@ -66,7 +68,7 @@ J-SIX 本体はこれらを個々のゲートとして部分的に扱ってい�
 作らない。モデル非依存性は、プロセス定義（`jsix-process.yaml`）が特定のモデル・ツールを前提にしない
 記述であることによって主張する。
 
-**単一 PC の中央実行 PoC（未実装）**：上図の将来のコンテナ型 Execution Plane とは別に、同じ PC 上の Hub 制御プロセスが、ログイン済みの Codex CLI または Claude Code CLI を run ごとに選択して子プロセスとして起動する限定変種を設計する（[ADR-0009](adr/0009-local-cli-execution-poc.md)）。これは D7 の PoC 限定例外であり、モデル間の自動振分けや討論は行わない。Hub が投入した run の対象・方針・記録・候補取込みを管理するが、同一 OS ユーザーの外側で直接起動された CLI を阻止できない。認証・権限の強制分離、署名付き証跡、複数ベンダー適用を実証したことにはならない。現行のリプレイ型サンプルは引き続き AI を実行しない。
+**単一 PC の中央実行 PoC（一部実装。実 CLI の接続は未実装）**：上図の将来のコンテナ型 Execution Plane とは別に、同じ PC 上の Hub 制御プロセスが、ログイン済みの Codex CLI または Claude Code CLI を run ごとに選択して子プロセスとして起動する限定変種を設計する（[ADR-0009](adr/0009-local-cli-execution-poc.md)）。これは D7 の PoC 限定例外であり、モデル間の自動振分けや討論は行わない。Hub が投入した run の対象・方針・記録・候補取込みを管理するが、同一 OS ユーザーの外側で直接起動された CLI を阻止できない。認証・権限の強制分離、署名付き証跡、複数ベンダー適用を実証したことにはならない。現行のリプレイ型サンプルは引き続き AI を実行しない。
 
 ---
 

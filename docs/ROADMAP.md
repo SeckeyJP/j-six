@@ -83,7 +83,8 @@ J-SIX 本体は Hub に依存しない（[ADR-0003](control-plane/adr/0003-depen
 | H3 | リプレイ用イベントデータ。approval-workflow の実行記録から、実測 / 再構成のラベル付きで作成。記録が不足すればイベント出力用 Hook（オプトイン）を Plugin に追加して再実行 | j-six-hub `data/`（Hook を追加する場合は `plugin/`） | 中 | ✅ 2026-09-22（82件：実測62・再構成20。Plugin へのイベント出力 Hook は追加せず、既存のコミット・セッション記録・証跡パッケージから抽出。j-six-hub の `data/`・ADR-0001） |
 | H4 | リプレイ型サンプル Web アプリ（静的・GitHub Pages）。Hub 自体を J-SIX で開発する | [j-six-hub](https://github.com/SeckeyJP/j-six-hub) | 大 | ✅ 2026-09-22（https://seckeyjp.github.io/j-six-hub/ 。プロセス定義は `process-v0.1.0` をハッシュ照合して取り込む。後続拡張で要求・トレーサビリティの閲覧画面も実装。中央実行基盤は未実装） |
 | H5 | Hub を J-SIX で開発した記録のケーススタディ | [`docs/case-study-03.md`](case-study-03.md) | 中 | ✅ 2026-09-22（1日・1名の記録。受入条件が設計の抜けを検出／テストが通っても画面が壊れていた／修正が別の不具合を生んだ、を記録。効果は主張しない） |
-| H6 | 単一 PC で Hub が Codex／Claude Code CLI を選択起動する中央実行型 PoC。公開・合成 fixture に限定 | [PoC 用 ADR](control-plane/adr/0009-local-cli-execution-poc.md)、j-six-hub の専用要求・設計 Spec | 大 | 設計中（実行基盤は未実装。サブスクリプション認証を前提とし、企業実 PJ は対象外） |
+| H6 | 単一 PC で Hub が Codex／Claude Code CLI を選択起動する中央実行型 PoC。公開・合成 fixture に限定 | [PoC 用 ADR](control-plane/adr/0009-local-cli-execution-poc.md)、j-six-hub の専用要求・設計 Spec | 大 | 一部実装（j-six-hub の [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）によれば、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装済み。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない。サブスクリプション認証を前提とし、企業実 PJ は対象外）。H7 の提案（ADR-0010）では中央実行器 F18 の検証として位置づける |
+| H7 | 統制の方式を提出・照合型に改める構想。Hub は AI を実行せずマージもせず、提出された成果物・検査結果・承認・来歴を3つの統制点で照合・記録する。プロセス側に必要な要素（Hub-readiness HR-1〜12）と Hub の機能（F1〜F20）を定義する | [`docs/control-plane/governance-concept.md`](control-plane/governance-concept.md)、[ADR-0010](control-plane/adr/0010-submission-and-verification.md) | 大 | 構想（提案中。実装・実証前。Hub 側の要求・設計 Spec は未作成） |
 
 ## N. 既存大規模モノリスの移行（構想）
 
@@ -124,6 +125,7 @@ A1'（人手のみ実装との工数 A/B 比較）は見送った（上表）。
 ```
 H0 → H1 → H2 → (H3 ∥ H4 前半) → H4 後半
 H4 → H6（本体の PoC 境界を決め、j-six-hub の要求・設計 Spec を確定してから実装）
+H1 → H7（H6 と並行・独立。構想・ADR-0010 の後に、j-six-hub の要求・設計 Spec を作る。H6 は F18 の検証として扱う）
 ```
 
 ---
@@ -146,3 +148,4 @@ H4 → H6（本体の PoC 境界を決め、j-six-hub の要求・設計 Spec �
 | 2026-09-22 | H5（ケーススタディ #3）を完了。関連研究の追加調査（ICSSP・JSEP）を反映 |
 | 2026-09-22 | H3（リプレイ用データ）・H4（リプレイ型サンプル Web アプリ）を完了 |
 | 2026-11-24 | N（既存大規模モノリスの移行の構想）を追加し、N1（記事と構想文書）を完了。項目番号は、移行段階 M0〜M3 と重ならず、既存の Q・A・B・C・H とも重ならないよう N とした |
+| 2026-12-06 | H7（提出・照合型の構想、ADR-0010 は提案中）を追加。H6 の状態を j-six-hub の実装状況に合わせて更新 |
