@@ -40,6 +40,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- README.md「今後の展開」、docs/J-SIX.md 付録B、docs/control-plane/README.md、docs/control-plane/governance-concept.md §8、docs/control-plane/execution-contract.md: j-six-hub の README と CLAUDE.md が提出・照合型の提案を反映したことに合わせた。PoC の実装状況の出典を Hub の README の最新版（2026-12-09 確認）に替え、同 README が提出・照合型を提案中の構想として説明し、PoC の継続・縮小・中止を未決としていることを記した。§8 の「関係する文書の扱い」に Hub の CLAUDE.md の決定事項の追加を記し、EC-R1〜R8 の行に R1 が未分類であることを添えた（execution-contract.md 冒頭の注記もこれに合わせた）
 - docs/guide-monolith-migration.md、docs/REFERENCES_AUDIT.md: CLAUDE.md の読み込みの記述を補足し、障害「文脈に収まらない」を公式の記述に合わせて言い直した。3.2・7章の設計書の正本の表記を Excel/Word に統一し、6.2 条件2 を doc-reverse-gen Skill の由来別の扱いに合わせた。A69・B31 を更新
 
 ### Fixed

@@ -2,7 +2,7 @@
 
 ## — Claude Code で日本のSI開発を再定義する、AI ネイティブ開発プロセス —
 
-**Version 2.1** | 2026-12-06 | Author: H.Sekita
+**Version 2.1** | 2026-12-09 | Author: H.Sekita
 
 ---
 
@@ -928,7 +928,7 @@ Phase 6の `doc-reverse-gen` SkillでMarkdownの納品物を作る。Excel/Word�
 | 9 | 証跡パッケージ（顧客納品対応） | GitHub（evidence-pack Skill） | ✅ 完成 |
 | 10 | mutation testing × PBT の実測（ケーススタディ #2） | 記事 + GitHub | ✅ 完成 |
 | 11 | 工程成果物テンプレート（IPA 27点）・組立定義・第2サンプル | GitHub（templates / examples） | ✅ 完成 |
-| 12 | J-SIX Hub（大規模・複数チーム向けに、提出された成果物と証跡を照合してプロセス適合性を統制する構想。提出・照合型への転換を ADR-0010 で提案中） | GitHub（構想文書 + リプレイ型サンプル + ケーススタディ #3 + 単一 PC の中央実行 PoC 設計） | 構想中。公開リプレイは公開済み。単一 PC の中央実行 PoC（F18 の検証）は、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装済み。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない（PoC の実装状況の出典は j-six-hub の [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）。同 README の構想の記述は中央実行型に基づき、提出・照合型への改訂は Hub 側の後続の作業）。提出・照合型の Hub は未実装（`docs/control-plane/`） |
+| 12 | J-SIX Hub（大規模・複数チーム向けに、提出された成果物と証跡を照合してプロセス適合性を統制する構想。提出・照合型への転換を ADR-0010 で提案中） | GitHub（構想文書 + リプレイ型サンプル + ケーススタディ #3 + 単一 PC の中央実行 PoC 設計） | 構想中。公開リプレイは公開済み。単一 PC の中央実行 PoC（F18 の検証）は、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装済み。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない（PoC の実装状況の出典は j-six-hub の [README](https://github.com/SeckeyJP/j-six-hub/blob/d983a333e327d7535da946538cad23a86ef2c641/README.md)（2026-12-09 確認）。同 README は提出・照合型を提案中の構想として説明し、PoC は F18 を試すもので、その継続・縮小・中止は未決としている）。提出・照合型の Hub は未実装（`docs/control-plane/`） |
 | 13 | 既存大規模モノリスの移行（モジュラーモノリスへの段階的移行と Excel 設計書の取り込み） | 記事 + GitHub（構想文書） | 構想（記事は公開済、`docs/guide-monolith-migration.md` は構想文書。Plugin は未実装） |
 
 次フェーズの改善計画は補足資料の ROADMAP（`docs/ROADMAP.md`）に整理している。
@@ -1042,6 +1042,7 @@ J-SIX は著者が設計したオリジナルの開発プロセス提案であ�
 >
 > | 版 | 日付 | 内容 |
 > |---|---|---|
+> | 2.1 補足 | 2026-12-09 | 付録B の J-SIX Hub の行で、PoC の出典を j-six-hub の README の最新版に替え、同 README が提出・照合型を提案中の構想として説明していることを反映。Phase/ゲート定義は変更なし |
 > | 2.1 補足 | 2026-12-06 | 付録B の J-SIX Hub の説明を、提出・照合型の提案（ADR-0010）と実装状況に合わせて更新。Phase/ゲート定義は変更なし |
 > | 2.1 補足 | 2026-11-24 | 付録A・B に既存大規模モノリス移行ガイド（構想）を追加。Phase/ゲート/自律度の定義は変更なし |
 > | 2.1 補足 | 2026-09-26 | hold-out の役割分離と付属 Hook の遮断範囲を区別。強制的な不可視性には別のアクセス制御が必要と明記。Phase/ゲート定義は変更なし |
