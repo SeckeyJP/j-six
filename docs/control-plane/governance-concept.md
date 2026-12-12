@@ -499,7 +499,7 @@ Hub が版管理する語彙の一つ。各プロファイルの工程・ゲー�
 | ADR-0006 通常改訂と緊急失効 | 基本（HR-12）、緊急失効伝播は任意 | — |
 | ADR-0007 先行記録と復旧 | 最小版は基本（F9）。外部実行器は任意 | — |
 | ADR-0008 署名 envelope | 任意（F19） | — |
-| EC-R1〜R8 | R2・R4・R8 は基本に吸収。R6 は台帳の競合制御のみ基本。R3 の期限判定は基本。R5 は基本＋代理。R7 は任意 | Hub はマージしない |
+| EC-R1〜R8 | R2・R4・R8 は基本に吸収。R6 は台帳の競合制御のみ基本。R3 の期限判定は基本。R5 は基本＋代理。R7 は任意。R1 は未分類（Hub 側の後続の検討で決める） | Hub はマージしない |
 | §4.2 状態モデル | **維持し再構成**（記録区分・阻止記録／充足状態／成果物版／作業単位／工程／節目） | — |
 | §4.3 逸脱の種類 | 維持し拡張。ローカル退避は通常経路 | — |
 | §5.1 案件階層 | 4層に簡略化、組織を直交属性に、Project を継続単位に再定義 | — |
@@ -508,7 +508,7 @@ Hub が版管理する語彙の一つ。各プロファイルの工程・ゲー�
 | §3 人間承認は工程境界のみ | **維持**（DP-2） | — |
 | concept.md §7 仮説 H-1〜H-4・RQ1〜4 | **DP-1 の仮説と、F13（§6.1）の計測項目・§11 論点7 に再編**。H-1「中央で強制すると逸脱が減る」は方式変更で検証対象が変わる | — |
 
-**関係する文書の扱い**: [README](README.md) の決定事項 D3・D7・D8 と D10、[ADR-0003](adr/0003-dependency-direction-and-process-as-data.md) の第4項（Hub が所有する語彙。提案中）、[ADR-0005](adr/0005-central-execution-with-local-fallback.md)（ADR-0010 の承認時に置換）、[ADR-0009](adr/0009-local-cli-execution-poc.md)（F18 の検証として位置づけ）、[`process/README.md`](../../process/README.md) の `origin: hub-concept` に注記した。j-six-hub の `CLAUDE.md` の「変えてはいけない決定事項」は、Hub 側で別途改める。
+**関係する文書の扱い**: [README](README.md) の決定事項 D3・D7・D8 と D10、[ADR-0003](adr/0003-dependency-direction-and-process-as-data.md) の第4項（Hub が所有する語彙。提案中）、[ADR-0005](adr/0005-central-execution-with-local-fallback.md)（ADR-0010 の承認時に置換）、[ADR-0009](adr/0009-local-cli-execution-poc.md)（F18 の検証として位置づけ）、[`process/README.md`](../../process/README.md) の `origin: hub-concept` に注記した。j-six-hub の [`CLAUDE.md`](https://github.com/SeckeyJP/j-six-hub/blob/d983a333e327d7535da946538cad23a86ef2c641/CLAUDE.md)（2026-12-09 確認）の「変えてはいけない決定事項」には、統制方式の転換が提案の段階にとどまること（ADR-0005 は置き換わったものとして扱わない）と、Hub が持つ語を3種に限ること（ADR-0003 第4項、提案中）が加わった。
 
 ---
 

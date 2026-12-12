@@ -91,7 +91,7 @@ D2 は独自の認証基盤を作らないという位置付けであり、既�
 | `SeckeyJP/j-six`（本リポジトリ） | 構想文書・ADR（本ディレクトリ）、プロセス定義 [`process/`](../../process/) |
 | `SeckeyJP/j-six-hub` | リプレイ型サンプル Web アプリ（https://seckeyjp.github.io/j-six-hub/ ）、リプレイ用イベントデータ（MIT）。単一 PC の中央実行 PoC（`scripts/poc/` の実装とテスト、`docs/specs/` の要求・設計 Spec） |
 
-`j-six-hub` のローカル中央実行 PoC（[ADR-0009](adr/0009-local-cli-execution-poc.md)）は、公開リプレイとは別の仕様である。同リポジトリの [README](https://github.com/SeckeyJP/j-six-hub/blob/c6267e7c6595f72d723730e52d3c55d757ab8933/README.md)（2026-12-06 確認）によれば、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装している。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない。同 README の構想の記述は中央実行型に基づき、提出・照合型への改訂は Hub 側の後続の作業で行う。D10（提案中）では、この PoC を F18 の検証として位置づける。公開 Pages のリプレイが実行器に変わったことを意味しない。提出・照合型の Hub は未実装である。
+`j-six-hub` のローカル中央実行 PoC（[ADR-0009](adr/0009-local-cli-execution-poc.md)）は、公開リプレイとは別の仕様である。同リポジトリの [README](https://github.com/SeckeyJP/j-six-hub/blob/d983a333e327d7535da946538cad23a86ef2c641/README.md)（2026-12-09 確認）によれば、固定 process・非公開 Git 台帳・成果物照合と、Phase 0〜6 の合成案件 dry run を行う localhost 開発者画面／中央監視／書込 API を実装している。P4 の候補生成は固定 fake adapter で、実 Codex／Claude Code CLI の接続は未実装、中央実行の強制力は実証していない。同 README は提出・照合型を提案中の構想として説明し、PoC は F18 を試すもので、その継続・縮小・中止は未決としている。公開リプレイの画面の説明は中央実行型の時期（2026-09）のままである。D10（提案中）では、この PoC を F18 の検証として位置づける。公開 Pages のリプレイが実行器に変わったことを意味しない。提出・照合型の Hub は未実装である。
 
 ## 判定条件の具体化
 
